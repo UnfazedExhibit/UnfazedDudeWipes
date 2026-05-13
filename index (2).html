@@ -1,0 +1,1450 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Unfazed × DUDE Wipes — Partnership Dossier</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg:#000;
+    --bg2:#0a0a0a;
+    --ink:#ffffff;
+    --ink-dim:#9aa3a8;
+    --ink-mute:#6b7378;
+    --blue:#00B7E5;
+    --blue-deep:#0089b3;
+    --blue-glow:rgba(0,183,229,.25);
+    --green:#3FAE48;
+    --line:rgba(255,255,255,.10);
+    --line-2:rgba(255,255,255,.18);
+    --card:#0e0e0e;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  html,body{background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased;font-feature-settings:'ss01','cv11'}
+  body{overflow-x:hidden;line-height:1.55}
+
+  .display{font-family:'Anton',Impact,sans-serif;letter-spacing:.005em;line-height:.88;text-transform:uppercase}
+  .mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+  .blue{color:var(--blue)}
+  .dim{color:var(--ink-dim)}
+  strong{font-weight:700}
+  em{font-style:normal;color:var(--blue)}
+
+  .wrap{max-width:1280px;margin:0 auto;padding:0 clamp(28px,5vw,72px)}
+
+  /* ---------- Top bar ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:50;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px clamp(20px,4vw,56px);
+    background:#000;
+    border-bottom:1px solid var(--blue);
+  }
+  .tb-l{display:flex;align-items:center;gap:28px}
+  .brandmark{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.18em;font-size:12px;text-transform:uppercase}
+  .brandmark .dot{width:10px;height:10px;background:var(--blue);border-radius:2px;box-shadow:0 0 18px var(--blue)}
+  .brandmark .x{color:var(--blue);margin:0 6px}
+  .tb-doc{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.55)}
+  .tb-doc::before{content:'◆ ';color:var(--blue)}
+  .tb-cta{background:var(--blue);color:#000;padding:10px 18px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;text-decoration:none;font-weight:700;transition:background .15s,color .15s}
+  .tb-cta:hover{background:#fff;color:#000}
+
+  /* ---------- Section frame ---------- */
+  section{
+    position:relative;
+    padding:96px 0;
+    border-bottom:1px solid var(--line);
+  }
+  section.light{background:#f4f4f4;color:#0a0a0a;border-bottom:none}
+  section.light .dim,section.light .ink-dim{color:#6b7378}
+  section.light hr.thin{background:rgba(0,0,0,.18)}
+  .sec-hd{display:grid;grid-template-columns:120px 1fr 220px;gap:32px;align-items:start;margin-bottom:56px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+  section.light .sec-hd{border-bottom-color:rgba(0,0,0,.18)}
+  .sec-num{font-family:'Anton',Impact,sans-serif;font-size:64px;line-height:.85;color:var(--blue)}
+  .sec-title{font-family:'Anton',Impact,sans-serif;font-size:clamp(44px,5vw,72px);line-height:.95;text-transform:uppercase}
+  .label{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1.8px;text-transform:uppercase;color:var(--ink-dim);font-weight:500;margin-bottom:8px}
+  section.light .label{color:#6b7378}
+  .sec-meta{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink-dim);text-align:right;line-height:1.7}
+  section.light .sec-meta{color:#6b7378}
+
+  /* ---------- COVER ---------- */
+  .cover{
+    padding:0;background:#000;color:#fff;position:relative;overflow:hidden;border-bottom:2px solid var(--blue);
+  }
+  .cover-inner{
+    padding:72px 0 96px;position:relative;z-index:2;
+  }
+  .cover-meta{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-bottom:48px;padding-bottom:20px;border-bottom:1px solid rgba(255,255,255,.18)}
+  .cm-key{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:6px}
+  .cm-val{font-size:13px;font-weight:500;color:#fff}
+
+  .cover-title{font-family:'Anton',Impact,sans-serif;font-size:clamp(76px,11.5vw,168px);line-height:.86;letter-spacing:.005em;margin-bottom:32px;text-transform:uppercase}
+  .cover-title .l1{display:block;color:#fff}
+  .cover-title .l2{display:block;color:var(--blue)}
+  .cover-title .l3{display:block;color:transparent;-webkit-text-stroke:1.5px #fff}
+
+  .cover-sub{display:grid;grid-template-columns:1.5fr 1fr;gap:60px;align-items:end}
+  .cover-thesis{font-size:21px;line-height:1.5;font-weight:300;color:#fff;max-width:680px;text-wrap:pretty}
+  .cover-thesis em{font-style:normal;background:var(--blue);color:#000;padding:1px 8px;font-weight:700}
+  .cover-byline{font-family:'JetBrains Mono',monospace;font-size:11px;color:rgba(255,255,255,.6);line-height:1.7}
+  .cover-byline strong{color:#fff;font-weight:600}
+
+  /* faint background motif - splashes */
+  .cover-art{position:absolute;top:0;right:-40px;bottom:0;width:640px;opacity:.06;pointer-events:none;z-index:1}
+  .cover-art svg{width:100%;height:100%}
+
+  /* ---------- EXEC SUMMARY ---------- */
+  .exec-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+  .exec-cell{padding:32px 28px 32px 0;border-right:1px solid var(--line)}
+  .exec-cell:last-child{border-right:none;padding-right:0}
+  .exec-cell:not(:first-child){padding-left:28px}
+  .exec-num{font-family:'Anton',Impact,sans-serif;font-size:104px;line-height:.85;color:var(--blue);margin-bottom:14px;letter-spacing:-1px;text-transform:uppercase}
+  .exec-num .unit{font-size:40px;color:#fff}
+  .exec-cap{font-size:14px;font-weight:600;color:#fff;margin-bottom:10px;letter-spacing:.02em}
+  .exec-body{font-size:13px;color:var(--ink-dim);line-height:1.65;font-weight:400}
+  .exec-body strong{color:#fff;font-weight:600}
+
+  /* ---------- THESIS ---------- */
+  .thesis-line{display:grid;grid-template-columns:140px 1fr;gap:32px;padding:24px 0;border-bottom:1px solid var(--line)}
+  .thesis-line:last-child{border-bottom:none}
+  .thesis-tag{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--blue);font-weight:600;padding-top:6px}
+  .thesis-body{font-size:21px;line-height:1.45;color:#fff;font-weight:300;text-wrap:pretty}
+  .thesis-body strong{font-weight:600;background:linear-gradient(transparent 64%,rgba(0,183,229,.45) 64%);color:#fff;padding:0 2px}
+
+  /* ---------- ALIGNMENT MATRIX ---------- */
+  .align-table{display:grid;grid-template-columns:1.1fr 1.3fr 1fr;gap:0;border:1px solid rgba(0,0,0,.2);background:#fff}
+  .at-head{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#fff;background:#000;padding:14px 20px;font-weight:600}
+  .at-cell{padding:22px 20px;border-top:1px solid rgba(0,0,0,.12);border-right:1px solid rgba(0,0,0,.12);font-size:14px;line-height:1.55;color:#0a0a0a}
+  .at-cell:nth-child(3n){border-right:none}
+  .at-cell.dude{font-weight:600}
+  .at-cell.uf{font-weight:400}
+  .at-cell.fit{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:1px;color:var(--blue-deep);font-weight:700;text-transform:uppercase}
+
+  /* ---------- ATLANTA / CULTURE ---------- */
+  .atl-hero{position:relative;background:#000;color:#fff;padding:80px clamp(28px,5vw,72px);margin-bottom:56px;overflow:hidden;border:1px solid var(--line)}
+  .atl-hero h3{font-family:'Anton',Impact,sans-serif;font-size:clamp(64px,8vw,128px);line-height:.86;letter-spacing:.005em;margin-bottom:24px;text-transform:uppercase}
+  .atl-hero h3 .r{color:var(--blue)}
+  .atl-hero p{font-size:17px;line-height:1.6;color:rgba(0,0,0,.85);max-width:680px}
+  section.light .atl-hero p{color:rgba(255,255,255,.78)}
+
+  .atl-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid #0a0a0a;border-bottom:2px solid #0a0a0a}
+  .atl-stat{padding:32px 28px;border-right:1px solid rgba(0,0,0,.18)}
+  .atl-stat:last-child{border-right:none}
+  .atl-stat .n{font-family:'Anton',Impact,sans-serif;font-size:64px;line-height:.9;color:#0a0a0a;letter-spacing:-1px;text-transform:uppercase}
+  .atl-stat .n .r{color:var(--blue-deep)}
+  .atl-stat .k{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#6b7378;margin-top:10px}
+  .atl-stat .d{font-size:13px;line-height:1.5;color:#0a0a0a;margin-top:14px;font-weight:400}
+  .atl-stat .d strong{font-weight:700}
+
+  .proof-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:64px;border-top:1px solid rgba(0,0,0,.18);border-left:1px solid rgba(0,0,0,.18)}
+  .proof{padding:28px;border-right:1px solid rgba(0,0,0,.18);border-bottom:1px solid rgba(0,0,0,.18)}
+  .proof-k{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--blue-deep);margin-bottom:8px;font-weight:700}
+  .proof-t{font-family:'Anton',Impact,sans-serif;font-size:30px;letter-spacing:.005em;line-height:1;margin-bottom:10px;text-transform:uppercase;color:#0a0a0a}
+  .proof-d{font-size:14px;line-height:1.55;color:#0a0a0a;font-weight:400}
+  .proof-d strong{font-weight:700}
+
+  /* ---------- AUDIENCE OVERLAY ---------- */
+  .aud-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+  .aud-card{background:rgba(255,255,255,.04);padding:32px 28px;border-left:3px solid var(--blue)}
+  .aud-title{font-family:'Anton',Impact,sans-serif;font-size:28px;letter-spacing:.005em;margin-bottom:6px;text-transform:uppercase}
+  .aud-source{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1.5px;color:rgba(255,255,255,.55);text-transform:uppercase;margin-bottom:24px}
+  .aud-line{display:flex;justify-content:space-between;align-items:baseline;padding:10px 0;border-bottom:1px dashed rgba(255,255,255,.18);font-size:13px;gap:14px}
+  .aud-line:last-child{border-bottom:none}
+  .aud-line .k{color:#fff;font-weight:500}
+  .aud-line .v{font-family:'JetBrains Mono',monospace;color:var(--blue);font-weight:700;text-align:right}
+
+  .overlay-callout{margin-top:48px;background:var(--blue);color:#000;padding:48px 40px;display:grid;grid-template-columns:1fr 2fr;gap:48px;align-items:center}
+  .oc-num{font-family:'Anton',Impact,sans-serif;font-size:160px;line-height:.85;color:#000;text-transform:uppercase}
+  .oc-num .pct{color:rgba(0,0,0,.5);font-size:64px}
+  .oc-body h4{font-family:'Anton',Impact,sans-serif;font-size:32px;letter-spacing:.005em;margin-bottom:14px;text-transform:uppercase}
+  .oc-body p{font-size:15px;color:#0a0a0a;line-height:1.65;font-weight:400}
+  .oc-body em{font-style:italic;color:#000;background:rgba(0,0,0,.12);padding:1px 6px;font-weight:600}
+
+  /* ---------- HOST ROSTER ---------- */
+  .host-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--line)}
+  .host{background:var(--card);padding:24px 20px}
+  .host.featured{background:#0e1c22;border-top:3px solid var(--blue)}
+  .host-name{font-family:'Anton',Impact,sans-serif;font-size:26px;letter-spacing:.005em;margin-bottom:4px;text-transform:uppercase;color:#fff}
+  .host-role{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink-dim);margin-bottom:18px}
+  .host-stat{font-family:'Anton',Impact,sans-serif;font-size:34px;color:var(--blue);line-height:1;margin-bottom:4px;text-transform:uppercase}
+  .host-stat-l{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink-dim)}
+  .host-edition{margin-top:14px;font-size:11px;color:#fff;font-weight:500}
+  .host-edition.confirmed{color:var(--blue);font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1px;text-transform:uppercase;font-weight:700}
+
+  /* ---------- DDG SPOTLIGHT ---------- */
+  .ddg-hero{display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:stretch;margin-bottom:48px}
+  .ddg-pitch .display-xl{font-family:'Anton',Impact,sans-serif;font-size:clamp(56px,7vw,108px);line-height:.88;letter-spacing:.005em;margin-bottom:24px;text-transform:uppercase}
+  .ddg-pitch p{font-size:17px;line-height:1.6;color:rgba(255,255,255,.85);font-weight:300;max-width:560px;margin-bottom:18px}
+  .ddg-pitch p strong{color:#fff;font-weight:600}
+  .ddg-pitch p em{font-style:italic;color:var(--blue);font-weight:600;background:none}
+
+  .ticket{background:#fff;color:#0a0a0a;display:flex;flex-direction:column;border:1px solid var(--line)}
+  .ticket-top{background:var(--blue);color:#000;padding:18px 24px;display:flex;justify-content:space-between;align-items:center}
+  .ticket-top .l{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:700}
+  .ticket-body{padding:28px 26px;border-bottom:1px dashed rgba(0,0,0,.2)}
+  .ticket-body .k{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#6b7378;margin-bottom:8px}
+  .ticket-body .host-display{font-family:'Anton',Impact,sans-serif;font-size:92px;line-height:.85;letter-spacing:.005em;text-transform:uppercase}
+  .ticket-body .role{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:1.5px;color:#6b7378;margin-top:8px;text-transform:uppercase}
+  .ticket-row{padding:22px 26px;display:grid;grid-template-columns:1fr 1fr;gap:18px;border-bottom:1px dashed rgba(0,0,0,.2)}
+  .ticket-row .k{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:#6b7378;margin-bottom:6px}
+  .ticket-row .date{font-family:'Anton',Impact,sans-serif;font-size:34px;line-height:.9;color:var(--blue-deep);letter-spacing:.005em;text-transform:uppercase}
+  .ticket-row .venue{font-family:'Anton',Impact,sans-serif;font-size:22px;line-height:1;letter-spacing:.005em;text-transform:uppercase}
+  .ticket-row .sm{font-family:'JetBrains Mono',monospace;font-size:10px;color:#6b7378;margin-top:6px}
+  .ticket-foot{padding:18px 26px;background:#000;color:#fff}
+  .ticket-foot .pl{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--blue);text-transform:uppercase;font-weight:700;margin-bottom:6px}
+  .ticket-foot .pt{font-size:13px;line-height:1.55;color:rgba(255,255,255,.9)}
+  .ticket-foot strong{color:#fff;font-weight:600}
+
+  .ddg-three{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line);border-left:1px solid var(--line);margin-bottom:48px}
+  .ddg-three-cell{padding:28px 24px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .ddg-three-cell .big{font-family:'Anton',Impact,sans-serif;font-size:64px;color:var(--blue);line-height:.85;letter-spacing:-1px;text-transform:uppercase}
+  .ddg-three-cell .lbl{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.6);margin-top:10px}
+  .ddg-three-cell .des{font-size:13px;line-height:1.55;color:rgba(255,255,255,.78);margin-top:12px;font-weight:300}
+
+  .ask-banner{background:var(--blue);color:#000;padding:48px 44px;display:grid;grid-template-columns:1fr 1.4fr;gap:48px;align-items:center}
+  .ask-banner .ak{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(0,0,0,.75);margin-bottom:14px;font-weight:700}
+  .ask-banner .ah{font-family:'Anton',Impact,sans-serif;font-size:64px;line-height:.9;letter-spacing:.005em;text-transform:uppercase}
+  .ask-banner ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:14px 28px;padding:0;margin:0}
+  .ask-banner li{font-size:14px;line-height:1.5;padding-left:24px;position:relative;font-weight:500;color:#0a0a0a}
+  .ask-banner li span.n{position:absolute;left:0;top:0;font-family:'JetBrains Mono',monospace;font-weight:700;color:#000}
+  .ask-banner .foot{margin-top:24px;padding-top:18px;border-top:1px solid rgba(0,0,0,.3);font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:1.5px;color:#000;text-transform:uppercase;font-weight:700}
+
+  /* ---------- EDITION DETAIL CARDS ---------- */
+  .event-detail{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .ed-card{background:#fff;color:#0a0a0a;overflow:hidden;border:1px solid rgba(0,0,0,.18)}
+  .ed-card.dark{background:#000;color:#fff;border-color:rgba(255,255,255,.18)}
+  .ed-card.dark .ed-header{border-bottom-color:#fff}
+  .ed-card.dark .ed-row{border-bottom-color:rgba(255,255,255,.18)}
+  .ed-card.dark .ed-row .k{color:rgba(255,255,255,.55)}
+  .ed-card.dark .ed-row .v{color:#fff}
+  .ed-card.dark .ed-time,.ed-card.dark .ed-edition{color:rgba(255,255,255,.55)}
+  .ed-header{padding:28px 32px 24px;border-bottom:2px solid #0a0a0a;display:flex;justify-content:space-between;align-items:start;gap:20px}
+  .ed-edition{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#6b7378;margin-bottom:8px}
+  .ed-host{font-family:'Anton',Impact,sans-serif;font-size:60px;line-height:.85;letter-spacing:.005em;text-transform:uppercase}
+  .ed-h-r{text-align:right}
+  .ed-date{font-family:'Anton',Impact,sans-serif;font-size:26px;line-height:.95;color:var(--blue-deep);text-transform:uppercase}
+  .ed-card.dark .ed-date{color:var(--blue)}
+  .ed-time{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#6b7378;margin-top:4px}
+  .ed-body{padding:28px 32px}
+  .ed-row{display:grid;grid-template-columns:130px 1fr;gap:16px;padding:10px 0;border-bottom:1px dashed rgba(10,10,10,.18);font-size:13px}
+  .ed-row:last-child{border-bottom:none}
+  .ed-row .k{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#6b7378;padding-top:2px}
+  .ed-row .v{color:#0a0a0a;font-weight:400;line-height:1.5}
+  .ed-row .v strong{font-weight:600}
+  .ed-pull{padding:18px 32px 24px;background:#000;color:#fff;font-size:13px;line-height:1.55}
+  .ed-pull .pull-l{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--blue);margin-bottom:6px;display:block;font-weight:700}
+  .ed-card.dark .ed-pull{background:var(--blue);color:#000}
+  .ed-card.dark .ed-pull .pull-l{color:#000}
+
+  /* ---------- ACTIVATION ---------- */
+  .acts{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+  .act{background:var(--card);padding:36px 28px;display:flex;flex-direction:column;gap:18px}
+  .act .ix{font-family:'Anton',Impact,sans-serif;font-size:48px;line-height:.85;color:var(--blue);text-transform:uppercase}
+  .act h3{font-family:'Anton',Impact,sans-serif;font-size:36px;line-height:.95;letter-spacing:.005em;text-transform:uppercase}
+  .act p{font-size:14px;color:rgba(255,255,255,.82);line-height:1.6;font-weight:300}
+  .act p strong{color:#fff;font-weight:600}
+  .deliverables{margin-top:auto;padding-top:20px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+  .deliverables .row{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:1.5px;color:var(--ink-dim);text-transform:uppercase;line-height:1.5;padding-left:16px;position:relative}
+  .deliverables .row::before{content:'▸';position:absolute;left:0;color:var(--blue);font-weight:700}
+
+  /* ---------- THRONE HERO ---------- */
+  .throne{margin-top:64px;display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center;padding:48px;background:linear-gradient(180deg,#06141b 0%,#000 100%);border:1px solid var(--blue-glow)}
+  .throne .kicker{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--blue);text-transform:uppercase;font-weight:700;margin-bottom:14px}
+  .throne h3{font-family:'Anton',Impact,sans-serif;font-size:clamp(56px,6vw,96px);line-height:.92;letter-spacing:.005em;margin-bottom:18px;text-transform:uppercase}
+  .throne p{font-size:16px;line-height:1.6;color:rgba(255,255,255,.85);margin-bottom:18px;max-width:540px;font-weight:300}
+  .throne ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+  .throne li{font-size:13px;line-height:1.6;color:rgba(255,255,255,.85);padding-left:18px;position:relative}
+  .throne li::before{content:'▸';position:absolute;left:0;color:var(--blue);font-weight:700}
+  .throne .visual{position:relative;min-height:520px;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 35%, rgba(0,183,229,.28) 0%, rgba(0,183,229,0) 60%), radial-gradient(ellipse at 50% 100%, rgba(0,0,0,.7) 0%, rgba(0,0,0,0) 60%);border:1px solid var(--line);overflow:hidden}
+  .throne .visual .scene{width:100%;max-width:520px;height:auto;display:block}
+  .throne .visual .tag-tl{position:absolute;top:14px;left:16px;font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:2px;color:rgba(255,255,255,.45);text-transform:uppercase}
+  .throne .visual .tag-tr{position:absolute;top:14px;right:16px;font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:2px;color:rgba(255,255,255,.45);text-transform:uppercase}
+  .throne .visual .tag-bl{position:absolute;bottom:14px;left:16px;font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--blue);text-transform:uppercase;font-weight:700}
+  .throne .visual .tag-br{position:absolute;bottom:14px;right:16px;font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:2px;color:rgba(255,255,255,.45);text-transform:uppercase}
+
+  /* ---------- HASHTAG ---------- */
+  .hashtag-banner{padding:64px 40px;background:#000;color:#fff;text-align:center;border:2px solid var(--blue);position:relative;overflow:hidden}
+  .hashtag-banner::before,.hashtag-banner::after{content:'';position:absolute;top:0;bottom:0;width:120px;background:repeating-linear-gradient(135deg,var(--blue) 0 12px,#000 12px 24px);opacity:.35}
+  .hashtag-banner::before{left:-60px;transform:skewX(-12deg)}
+  .hashtag-banner::after{right:-60px;transform:skewX(-12deg)}
+  .hashtag-banner .pre{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--blue);margin-bottom:14px;font-weight:700}
+  .hashtag-banner .main{font-family:'Anton',Impact,sans-serif;font-size:clamp(56px,8vw,124px);line-height:.92;letter-spacing:.005em;margin-bottom:16px;text-transform:uppercase;position:relative;z-index:2}
+  .hashtag-banner .main .r{color:var(--blue)}
+  .hashtag-banner .sub{font-size:16px;color:rgba(255,255,255,.78);max-width:620px;margin:0 auto;line-height:1.55;position:relative;z-index:2}
+
+  .mechanics{margin-top:48px;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+  .mech{background:var(--card);padding:28px 24px}
+  .mech .n{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--blue);text-transform:uppercase;margin-bottom:14px;font-weight:700}
+  .mech h4{font-family:'Anton',Impact,sans-serif;font-size:28px;letter-spacing:.005em;margin-bottom:10px;text-transform:uppercase}
+  .mech p{font-size:13px;color:rgba(255,255,255,.78);line-height:1.6;font-weight:300}
+  .mech p strong{color:#fff;font-weight:600}
+
+  /* ---------- CASE STUDIES ---------- */
+  .case-card{border:1px solid rgba(0,0,0,.18);background:#fff;margin-bottom:32px;overflow:hidden;color:#0a0a0a}
+  .case-head{display:grid;grid-template-columns:280px 1fr;gap:0;border-bottom:1px solid rgba(0,0,0,.18)}
+  .case-id{padding:32px;border-right:1px solid rgba(0,0,0,.18);background:var(--blue);color:#000}
+  .case-id .num{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;margin-bottom:12px;font-weight:700}
+  .case-id .name{font-family:'Anton',Impact,sans-serif;font-size:48px;line-height:.9;letter-spacing:.005em;text-transform:uppercase}
+  .case-id .meta{font-family:'JetBrains Mono',monospace;font-size:11px;margin-top:14px;opacity:.85}
+  .case-thesis{padding:32px;display:flex;flex-direction:column;justify-content:center}
+  .case-thesis .l{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--blue-deep);margin-bottom:8px;font-weight:700}
+  .case-thesis p{font-size:15px;line-height:1.6;color:#0a0a0a;font-weight:400}
+  .case-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+  .case-stats.four{grid-template-columns:repeat(4,1fr)}
+  .case-stat{padding:28px;border-right:1px solid rgba(0,0,0,.18)}
+  .case-stat:last-child{border-right:none}
+  .case-stat .n{font-family:'Anton',Impact,sans-serif;font-size:72px;line-height:.85;color:var(--blue-deep);letter-spacing:-1px;text-transform:uppercase}
+  .case-stat .n .u{font-size:24px;color:#0a0a0a}
+  .case-stat .k{font-size:11px;font-weight:700;letter-spacing:.5px;color:#0a0a0a;margin:10px 0 8px;text-transform:uppercase}
+  .case-stat .d{font-size:12px;line-height:1.55;color:#6b7378}
+  .case-stat .d strong{color:#0a0a0a;font-weight:700}
+  .case-insight{padding:24px 32px;border-top:1px solid rgba(0,0,0,.18);background:#000;color:#fff}
+  .case-insight .l{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--blue);margin-bottom:6px;font-weight:700}
+  .case-insight p{font-size:14px;line-height:1.6;color:rgba(255,255,255,.9)}
+  .case-insight strong{color:#fff;font-weight:600}
+
+  /* ---------- TIERS ---------- */
+  .tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:stretch}
+  .tier{background:var(--card);border:1px solid var(--line);padding:36px 30px;display:flex;flex-direction:column;color:#fff}
+  .tier.recommended{background:var(--blue);color:#000;position:relative;border-color:var(--blue)}
+  .tier.recommended .label{color:rgba(0,0,0,.65)}
+  .tier-rec{position:absolute;top:-12px;right:24px;background:#000;color:var(--blue);padding:6px 12px;font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;font-weight:700}
+  .tier-name{font-family:'Anton',Impact,sans-serif;font-size:28px;letter-spacing:.005em;margin-bottom:6px;line-height:1;text-transform:uppercase}
+  .tier-tag{font-size:13px;color:var(--ink-dim);margin-bottom:24px;line-height:1.5}
+  .tier.recommended .tier-tag{color:rgba(0,0,0,.65)}
+  .tier-price{font-family:'Anton',Impact,sans-serif;font-size:72px;line-height:.85;letter-spacing:.005em;margin-bottom:6px;text-transform:uppercase}
+  .tier-price .pre{font-size:28px;color:var(--ink-dim);font-weight:400;margin-right:4px}
+  .tier.recommended .tier-price{color:#000}
+  .tier.recommended .tier-price .pre{color:rgba(0,0,0,.5)}
+  .tier-per{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--ink-dim);margin-bottom:24px}
+  .tier.recommended .tier-per{color:rgba(0,0,0,.6)}
+  .tier-include-l{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--blue);margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--line);font-weight:700}
+  .tier.recommended .tier-include-l{color:#000;border-bottom-color:rgba(0,0,0,.25)}
+  .tier ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:12px;flex:1}
+  .tier li{font-size:13px;line-height:1.5;padding-left:18px;position:relative}
+  .tier li::before{content:'■';position:absolute;left:0;color:var(--blue);font-size:8px;top:6px}
+  .tier.recommended li::before{color:#000}
+  .tier-foot{margin-top:28px;padding-top:24px;border-top:1px solid var(--line);font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink-dim)}
+  .tier.recommended .tier-foot{border-top-color:rgba(0,0,0,.25);color:rgba(0,0,0,.65)}
+
+  /* ---------- CTA ---------- */
+  .cta-sec{padding:96px 0;background:#000;color:#fff;border-top:2px solid var(--blue);border-bottom:none}
+  .cta-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:80px;align-items:start}
+  .cta-sec h2{font-family:'Anton',Impact,sans-serif;font-size:clamp(64px,8vw,124px);line-height:.88;letter-spacing:.005em;margin-bottom:24px;text-transform:uppercase}
+  .cta-sec h2 .r{color:var(--blue)}
+  .cta-sec p{font-size:17px;line-height:1.55;color:rgba(255,255,255,.7);max-width:560px;margin-bottom:36px}
+  .cta-actions{display:flex;flex-direction:column;gap:0;max-width:680px}
+  .cta-act{display:grid;grid-template-columns:90px 1fr auto;gap:14px;align-items:center;padding:18px 0;border-top:1px solid rgba(255,255,255,.18);font-size:14px;text-decoration:none;color:#fff;transition:transform .2s,padding .2s,color .2s}
+  .cta-act:last-of-type{border-bottom:1px solid rgba(255,255,255,.18)}
+  .cta-act:hover{padding-left:8px;color:var(--blue)}
+  .cta-act .k{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.55)}
+  .cta-act .v{font-weight:500}
+  .cta-act .arr{font-family:'JetBrains Mono',monospace;color:var(--blue)}
+
+  .cta-side{background:#fff;color:#0a0a0a;padding:36px 32px}
+  .cs-h{font-family:'Anton',Impact,sans-serif;font-size:24px;letter-spacing:.005em;margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid rgba(0,0,0,.18);text-transform:uppercase}
+  .cs-row{display:grid;grid-template-columns:90px 1fr;gap:14px;padding:10px 0;font-size:13px}
+  .cs-row .k{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#6b7378;padding-top:2px}
+  .cs-row .v{font-weight:500;color:#0a0a0a}
+
+  /* ---------- FOOTER ---------- */
+  footer{padding:32px clamp(28px,5vw,72px);background:#000;color:#fff;border-top:2px solid var(--blue);display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+  .foot-l{font-family:'Anton',Impact,sans-serif;font-size:18px;letter-spacing:.18em;display:flex;align-items:center;gap:14px;text-transform:uppercase}
+  .foot-l .x{color:var(--blue);margin:0 6px}
+  .foot-c{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.55)}
+
+  /* ---------- Responsive ---------- */
+  @media(max-width:1100px){
+    .sec-hd{grid-template-columns:1fr;gap:16px}
+    .sec-meta{text-align:left}
+    .cover-meta{grid-template-columns:repeat(2,1fr)}
+    .cover-sub{grid-template-columns:1fr;gap:36px}
+    .exec-grid,.aud-grid,.event-detail,.tiers,.acts,.cta-grid,.atl-stats,.proof-grid,.mechanics,.ddg-three,.case-stats,.case-stats.four,.case-head{grid-template-columns:1fr !important}
+    .exec-cell{border-right:none;border-bottom:1px solid var(--line);padding:24px 0 !important}
+    .host-grid{grid-template-columns:repeat(2,1fr)}
+    .align-table{grid-template-columns:1fr}
+    .at-cell{border-right:none !important}
+    .overlay-callout{grid-template-columns:1fr;padding:36px 24px}
+    .atl-stat{border-right:none;border-bottom:1px solid rgba(0,0,0,.18)}
+    .case-stat{border-right:none;border-bottom:1px solid rgba(0,0,0,.18)}
+    .ddg-hero{grid-template-columns:1fr}
+    .ask-banner{grid-template-columns:1fr;padding:36px 24px}
+    .ask-banner ul{grid-template-columns:1fr}
+    .throne{grid-template-columns:1fr;padding:32px}
+  }
+  @media(max-width:640px){
+    section{padding:64px 0}
+    .topbar{padding:14px 20px}
+    .tb-doc{display:none}
+    .host-grid{grid-template-columns:1fr}
+    .cover-meta{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ TOP BAR ============ -->
+<div class="topbar">
+  <div class="tb-l">
+    <div class="brandmark">
+      <span class="dot"></span>
+      <span>UNFAZED <span class="x">×</span> DUDE WIPES</span>
+    </div>
+    <div class="tb-doc">DOC-26.09 / Partnership Dossier</div>
+  </div>
+  <a href="#cta" class="tb-cta">Lock In The Throne →</a>
+</div>
+
+<!-- ============ COVER ============ -->
+<section class="cover" data-screen-label="01 Cover">
+  <div class="cover-art" aria-hidden="true">
+    <svg viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg">
+      <g fill="none" stroke="#ffffff" stroke-width="2">
+        <circle cx="300" cy="300" r="120"/>
+        <circle cx="300" cy="300" r="200"/>
+        <circle cx="300" cy="300" r="280"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="wrap cover-inner">
+    <div class="cover-meta">
+      <div>
+        <div class="cm-key">Prepared For</div>
+        <div class="cm-val">DUDE Products, Inc. — Brand & Cultural Marketing</div>
+      </div>
+      <div>
+        <div class="cm-key">Prepared By</div>
+        <div class="cm-val">Unfazed Exhibit · Atlanta, GA</div>
+      </div>
+      <div>
+        <div class="cm-key">Window</div>
+        <div class="cm-val">FY26 · Two-Edition Season</div>
+      </div>
+      <div>
+        <div class="cm-key">Status</div>
+        <div class="cm-val" style="color:var(--blue);font-weight:700;">◆ Active · Open for Discussion</div>
+      </div>
+    </div>
+
+    <h1 class="cover-title">
+      <span class="l1">STOCK THE STALLS.</span>
+      <span class="l2">HOLD THE THRONE.</span>
+      <span class="l3">OWN ATLANTA.</span>
+    </h1>
+
+    <div class="cover-sub">
+      <p class="cover-thesis">
+        DUDE Wipes was built on <em>irreverence, instinct and the dude tax</em> — the same three things Atlanta runs on. <br><br>This city is where the rapper, the streamer, the hooper and the founder share the same barber, the same studio, and — for one Saturday — the same restroom corridor. Unfazed is the room where all of them gather, and the bathroom line is the most under-leveraged real estate at any live event in America. <br><br><span style="font-family:'JetBrains Mono',monospace;font-size:14px;letter-spacing:1px;text-transform:uppercase;color:var(--blue);font-weight:700;">Together, we make DUDE Wipes the throne Atlanta photographs.</span>
+      </p>
+      <div class="cover-byline">
+        <strong>UNFAZED EXHIBIT</strong><br>
+        Atlanta's most viral streetwear platform.<br>
+        Founded 2023 · 21 sold-out editions ·<br>
+        Hosts: Lil Yachty · DDG · Quavo · Duke Dennis · Fanum · Quan<br><br>
+        <strong><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="a3d3c2d1d7cdc6d1d0e3d6cdc5c2d9c6c7c6dbcbcac1cad78dc0ccce">[email&#160;protected]</a></strong><br>
+        <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="2549444744574a4b65504b43445f4041405d4d4c474c510b464a48">[email&#160;protected]</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 01 — EXECUTIVE SUMMARY ============ -->
+<section id="exec" data-screen-label="02 Executive Summary">
+  <div class="wrap">
+    <div class="sec-hd">
+      <div class="sec-num">01</div>
+      <div>
+        <div class="label">Executive Summary</div>
+        <h2 class="sec-title">The pitch in three numbers.</h2>
+      </div>
+      <div class="sec-meta">Read time<br>4 minutes<br>—<br>Decision required<br>by 2026 Q1</div>
+    </div>
+
+    <div class="exec-grid">
+      <div class="exec-cell">
+        <div class="exec-num">6<span class="unit">M+</span></div>
+        <div class="exec-cap">Organic views per edition</div>
+        <p class="exec-body">Combined social impressions across host, attendee and partner content. <strong>86.2% from non-followers</strong> — net-new discovery for DUDE Wipes well beyond the household DTC list, in the cohort that actually buys for the household cart.</p>
+      </div>
+      <div class="exec-cell">
+        <div class="exec-num">87.5<span class="unit">%</span></div>
+        <div class="exec-cap">Audience aged 18–34</div>
+        <p class="exec-body">Source: IG Insights · 312K unique accounts reached. Predominantly male, predominantly online, predominantly the household where DUDE Wipes wins the cart — already drop-aware and meme-fluent in the brand's exact voice.</p>
+      </div>
+      <div class="exec-cell">
+        <div class="exec-num">14<span class="unit">M</span></div>
+        <div class="exec-cap">Average host following</div>
+        <p class="exec-body">Average follower count across confirmed FY26 hosts. Each one is a distribution engine DUDE cannot buy on a media plan — they're the voices the 18–24 consumer actually listens to before deciding what to laugh at, post, and put in the cart.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 — STRATEGIC THESIS ============ -->
+<section id="thesis" data-screen-label="03 Thesis">
+  <div class="wrap">
+    <div class="sec-hd">
+      <div class="sec-num">02</div>
+      <div>
+        <div class="label">Strategic Thesis</div>
+        <h2 class="sec-title">Why this isn't a sponsorship —<br>it's a <span class="blue">cultural distribution unlock.</span></h2>
+      </div>
+      <div class="sec-meta">Position<br>Tier-1 Cultural Capex<br>—<br>Risk profile<br>Validated</div>
+    </div>
+
+    <div>
+      <div class="thesis-line">
+        <div class="thesis-tag">01 / Pulse on Youth</div>
+        <div class="thesis-body">Unfazed has a documented <strong>pulse on the 18–34 male consumer</strong> that no traditional media buy can replicate. The platform is built and run by the same people in front of the camera — every edition is an in-real-time read on what young men actually find funny, share, and tag. DUDE Wipes wins this audience on tone; Unfazed delivers them in the room.</div>
+      </div>
+      <div class="thesis-line">
+        <div class="thesis-tag">02 / Cultural Influence</div>
+        <div class="thesis-body">Unfazed is <strong>the most influential streetwear and culture platform in Atlanta</strong>. 21 sold-out editions. Hosted by Lil Yachty, DDG, Quavo, Duke Dennis, Fanum and Quan. When Unfazed brands a moment, the moment travels — from the venue to TikTok to the group chat to the cart, on the same weekend.</div>
+      </div>
+      <div class="thesis-line">
+        <div class="thesis-tag">03 / The Captive Moment</div>
+        <div class="thesis-body">Every attendee uses the bathroom. Every. Single. One. <strong>No other sponsor footprint gets 100% guaranteed touchpoints with the room</strong> — and the bathroom corridor is precisely the moment when a wipe is most welcome, most useful, and most photographable. The Throne turns it into a hero moment.</div>
+      </div>
+      <div class="thesis-line">
+        <div class="thesis-tag">04 / Tone Lock</div>
+        <div class="thesis-body">Both brands speak fluent dude. Self-aware, unapologetic, never corporate. <strong>Zero awareness gap; instant cultural fluency.</strong> The work writes itself — no translation layer between sponsor and audience, no agency-laundered "voice." DUDE's existing "Stay Wiped" platform plugs directly into Unfazed's hashtag mechanics.</div>
+      </div>
+      <div class="thesis-line">
+        <div class="thesis-tag">05 / Earned Cultural Media</div>
+        <div class="thesis-body">DUDE spends hard on out-of-home and DTC — but the brand needs <strong>cultural earned media</strong>, not another OOH unit. Unfazed delivers it: hip-hop-native, founder-built, 6M+ organic views per edition, in the city that sets the tone for the rest of the country. <strong>And there is zero competitive wipe presence in the room.</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 — ALIGNMENT MATRIX ============ -->
+<section id="align" class="light" data-screen-label="04 Alignment">
+  <div class="wrap">
+    <div class="sec-hd">
+      <div class="sec-num">03</div>
+      <div>
+        <div class="label">Alignment Matrix</div>
+        <h2 class="sec-title">Side-by-side, what DUDE wants to keep doing — and what Unfazed delivers.</h2>
+      </div>
+      <div class="sec-meta">Sources<br>DUDE brand briefs<br>+ Unfazed analytics</div>
+    </div>
+
+    <div class="align-table">
+      <div class="at-head">DUDE Wipes' Brand Priority</div>
+      <div class="at-head">Unfazed Delivers</div>
+      <div class="at-head">Fit</div>
+
+      <div class="at-cell dude">Stay culturally credible to the 18–34 male — the cart-deciding household lead.</div>
+      <div class="at-cell uf">87.5% of audience aged 18–34. Skews male, irreverent, terminally online, drop-aware — the exact consumer DUDE already wins on Amazon and is fighting to keep on TikTok.</div>
+      <div class="at-cell fit">◆ DIRECT</div>
+
+      <div class="at-cell dude">"Stay Wiped" — irreverent, unapologetic, never corporate brand voice.</div>
+      <div class="at-cell uf">Unfazed is a founder-built room of self-made creators — the platform speaks fluent dude by default. The campaign tagline #StayWiped extends DUDE's existing voice; it does not dilute it.</div>
+      <div class="at-cell fit">◆ DIRECT</div>
+
+      <div class="at-cell dude">Sampling that produces content, not just impressions.</div>
+      <div class="at-cell uf">Stalls stocked, hallway sampling wall, and a fully wrapped <strong>DUDE Throne</strong> photo moment — each attendee a co-author. 2,000+ direct samples, ~1,500 tagged posts per edition.</div>
+      <div class="at-cell fit">◆ DIRECT</div>
+
+      <div class="at-cell dude">DTC conversion path tied to physical activations.</div>
+      <div class="at-cell uf">QR-to-coupon on the Throne. Auto-DM unlock on #StayWiped post. SMS retargeting via our 14K-subscriber owned list. <strong>Every touchpoint is measurable to cart.</strong></div>
+      <div class="at-cell fit">◆ DIRECT</div>
+
+      <div class="at-cell dude">Category exclusivity — DUDE owns the wipe shelf in retail.</div>
+      <div class="at-cell uf"><strong>Zero competitive wipe brands in the room.</strong> Unfazed grants full category exclusivity across the FY26 calendar — DUDE is the only wipe brand at Atlanta's most-followed Saturday.</div>
+      <div class="at-cell fit">◆ DIRECT</div>
+
+      <div class="at-cell dude">Cultural earned media at a fraction of paid CPM.</div>
+      <div class="at-cell uf">~$0.0025 effective CPM blended across 6M+ organic views per edition. <strong>Roughly 40× more efficient than a DTC-blended paid CPM benchmark.</strong></div>
+      <div class="at-cell fit">◆ DIRECT</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 — ATLANTA / CULTURE ============ -->
+<section id="atlanta" class="light" data-screen-label="05 Atlanta">
+  <div class="wrap">
+    <div class="sec-hd">
+      <div class="sec-num">04</div>
+      <div>
+        <div class="label">Atlanta · The Culture Capital</div>
+        <h2 class="sec-title">If you want the 18–34 male, <span class="blue">you have to win Atlanta first.</span></h2>
+      </div>
+      <div class="sec-meta">Footprint<br>Unfazed = ATL-exclusive<br>—<br>Lock<br>Founders-led, hometown</div>
+    </div>
+
+    <div class="atl-hero">
+      <h3>ATLANTA<br>SETS THE <span class="r">TONE.</span><br>THE REST OF<br>AMERICA <span class="r">FOLLOWS.</span></h3>
+      <p style="color:rgba(255,255,255,.85);">Streetwear trends, meme cycles, podcast humor, and the language of young male culture — it all originates here, then travels north. Brands that aren't in Atlanta aren't in the conversation. Brands that are loved in Atlanta are loved everywhere within 90 days. DUDE Wipes lives in this language already; Atlanta is the city where the brand goes from "a wipe in the cart" to "a thing dudes post about."</p>
+    </div>
+
+    <div class="atl-stats">
+      <div class="atl-stat">
+        <div class="n">#1<span class="r">.</span></div>
+        <div class="k">Hip-Hop Market in the US</div>
+        <div class="d">Atlanta has been the dominant sound of American hip-hop for 15+ years. The genre that scripts the humor of 18–34 men lives here — and so does the room.</div>
+      </div>
+      <div class="atl-stat">
+        <div class="n">~60<span class="r">K</span></div>
+        <div class="k">HBCU Students · Metro ATL</div>
+        <div class="d">AUC (Morehouse, Spelman, Clark Atlanta) + surrounding HBCUs. Largest HBCU media market in the country — the future of the cultural feed lives on these campuses today.</div>
+      </div>
+      <div class="atl-stat">
+        <div class="n">3+<span class="r"></span></div>
+        <div class="k">Comedy / Streamer Capitals</div>
+        <div class="d">Kai Cenat × AMP, Duke Dennis, DDG, Quavo's "Huncho Hoops" — Atlanta is the unofficial home of the male-skew streamer/comedy world that already makes DUDE Wipes a punchline.</div>
+      </div>
+      <div class="atl-stat">
+        <div class="n">4<span class="r">+</span></div>
+        <div class="k">Pro Franchises in 25 Miles</div>
+        <div class="d">Falcons, Hawks, Braves, United, Dream. Plus Mercedes-Benz Stadium and State Farm Arena — the highest concentration of pro sports venues in the Southeast.</div>
+      </div>
+    </div>
+
+    <div class="proof-grid">
+      <div class="proof">
+        <div class="proof-k">◆ Cultural Proof 01</div>
+        <div class="proof-t">The meme-to-cart handshake.</div>
+        <div class="proof-d">Every meaningful viral moment in the 18–34 male feed of the last decade started in Atlanta — Yachty's tweets, Quavo's adlibs, DDG's streams, Fanum's clips. <strong>DUDE Wipes already speaks fluent meme — Atlanta is where the joke is written before it travels.</strong></div>
+      </div>
+      <div class="proof">
+        <div class="proof-k">◆ Cultural Proof 02</div>
+        <div class="proof-t">The streamer pipeline.</div>
+        <div class="proof-d">AMP (Kai Cenat, Duke, Fanum) + DDG run the most-watched livestreams aimed at 18–24 men. They live here, host Unfazed, and treat bathroom humor as canon. DUDE Wipes is one Throne shot away from being a permanent in-stream bit.</div>
+      </div>
+      <div class="proof">
+        <div class="proof-k">◆ Cultural Proof 03</div>
+        <div class="proof-t">One Room. One Rolodex.</div>
+        <div class="proof-d">In Atlanta, the rapper, the hooper, the streamer and the artist aren't separate audiences — they're the same friend group. Yachty hoops with NBA players, Quavo records with athletes, Duke Dennis tours with rappers, DDG fills a room with streamers and ballers on the same night. <strong>Same barber, same studio, same Throne photo.</strong></div>
+      </div>
+      <div class="proof">
+        <div class="proof-k">◆ Cultural Proof 04</div>
+        <div class="proof-t">Unfazed = the ATL gatekeeper.</div>
+        <div class="proof-d">21 sold-out editions. Lil Yachty, DDG, Quavo, Duke Dennis, Fanum, Quan — all confirmed hosts. We don't broker the room. We are the room. <strong>And Unfazed is exclusive to Atlanta — there is no Unfazed New York or LA.</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 — AUDIENCE OVERLAY ============ -->
+<section id="audience" data-screen-label="06 Audience">
+  <div class="wrap">
+    <div class="sec-hd">
+      <div class="sec-num">05</div>
+      <div>
+        <div class="label">Audience Overlay</div>
+        <h2 class="sec-title">DUDE's target consumer, in the room, on a Saturday.</h2>
+      </div>
+      <div class="sec-meta">Method<br>IG Insights · DDG Edition<br>—<br>Sample<br>312K unique accounts reached</div>
+    </div>
+
+    <div class="aud-grid">
+      <div class="aud-card">
+        <div class="aud-title">DUDE's Target Household</div>
+        <div class="aud-source">Per DUDE brand briefs · DTC + Amazon data</div>
+        <div class="aud-line"><span class="k">Primary age</span><span class="v">18–34</span></div>
+        <div class="aud-line"><span class="k">Identity</span><span class="v">Male · Irreverent</span></div>
+        <div class="aud-line"><span class="k">Mindset</span><span class="v">Self-aware · Meme-native</span></div>
+        <div class="aud-line"><span class="k">Channel</span><span class="v">IG · TikTok · YouTube · Twitch</span></div>
+        <div class="aud-line"><span class="k">Cultural anchor</span><span class="v">Hip-Hop · Comedy · Streamers</span></div>
+        <div class="aud-line"><span class="k">Behavior</span><span class="v">Amazon-first · Recurring cart</span></div>
+      </div>
+      <div class="aud-card">
+        <div class="aud-title">Unfazed Audience</div>
+        <div class="aud-source">IG Insights · 312K unique accounts reached</div>
+        <div class="aud-line"><span class="k">Aged 18–34</span><span class="v">87.5%</span></div>
+        <div class="aud-line"><span class="k">Male skew</span><span class="v">72%</span></div>
+        <div class="aud-line"><span class="k">Primary identity</span><span class="v">Hip-Hop · Streetwear · Streamer</span></div>
+        <div class="aud-line"><span class="k">Top platforms</span><span class="v">IG · TikTok · YT · Twitch</span></div>
+        <div class="aud-line"><span class="k">Content habit</span><span class="v">3.4 hrs / day</span></div>
+        <div class="aud-line"><span class="k">Aspiration</span><span class="v">Creator / Founder / Hooper</span></div>
+      </div>
+    </div>
+
+    <div class="overlay-callout">
+      <div class="oc-num">100<span class="pct">%</span></div>
+      <div class="oc-body">
+        <h4>OVERLAP. NOT APPROXIMATION.</h4>
+        <p>Every dimension DUDE Wipes wins on — age, gender, mindset, channel, cultural anchor — maps one-to-one onto the documented Unfazed audience. DUDE is buying <em>direct access to its own household lead</em>, already gathered in one room, already mid-laugh, and about to walk into a stall stocked with the product.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 06 — HOST ROSTER ============ -->
+<section id="hosts" data-screen-label="07 Hosts">
+  <div class="wrap">
+    <div class="sec-hd">
+      <div class="sec-num">06</div>
+      <div>
+        <div class="label">Host Roster · Cultural Equity</div>
+        <h2 class="sec-title">Every host audience is a DUDE audience.</h2>
+      </div>
+      <div class="sec-meta">Combined reach<br>90M+ accounts<br>—<br>Verified IG Insights</div>
+    </div>
+
+    <p style="font-size:17px;color:#fff;max-width:820px;margin-bottom:40px;line-height:1.55;font-weight:300;">
+      Unfazed hosts don't "post from the event" — they co-build it. These voices are <strong>exactly the cohort DUDE wins on TikTok and Amazon</strong> — 18–34 male, hip-hop and streamer-native, meme-fluent, and culturally pre-disposed to making a wipe brand a punchline they share. <strong>The next two editions are hosted by DDG (Jun 13) and Quavo (Aug 29) — both confirmed.</strong>
+    </p>
+
+    <div class="host-grid">
+      <div class="host">
+        <div class="host-name">Lil Yachty</div>
+        <div class="host-role">Rapper · Concrete Boys</div>
+        <div class="host-stat">24.5M</div>
+        <div class="host-stat-l">Total reach</div>
+        <div class="host-edition">Apr '26 · Feb '26</div>
+      </div>
+      <div class="host featured">
+        <div class="host-name">DDG</div>
+        <div class="host-role">Rapper · Streamer</div>
+        <div class="host-stat">17M</div>
+        <div class="host-stat-l">Total reach</div>
+        <div class="host-edition confirmed">★ Jun 13 '26 · NEXT UP</div>
+      </div>
+      <div class="host">
+        <div class="host-name">Duke Dennis</div>
+        <div class="host-role">Content · AMP · Hoops</div>
+        <div class="host-stat">15.7M</div>
+        <div class="host-stat-l">Total reach</div>
+        <div class="host-edition">Dec '25</div>
+      </div>
+      <div class="host">
+        <div class="host-name">Fanum</div>
+        <div class="host-role">Content · AMP</div>
+        <div class="host-stat">10.1M</div>
+        <div class="host-stat-l">Total reach</div>
+        <div class="host-edition">Sep '26</div>
+      </div>
+      <div class="host featured">
+        <div class="host-name">Quavo</div>
+        <div class="host-role">Rapper · Migos · ATL royalty</div>
+        <div class="host-stat">26M</div>
+        <div class="host-stat-l">Total reach</div>
+        <div class="host-edition confirmed">★ Aug 29 '26 · CONFIRMED</div>
+      </div>
+    </div>
+
+    <div style="margin-top:32px;padding:24px 28px;background:var(--card);border-left:3px solid var(--blue);">
+      <div class="label" style="margin-bottom:8px;">Why this matters for DUDE</div>
+      <p style="font-size:14px;line-height:1.55;color:rgba(255,255,255,.85);font-weight:300;margin:0;">
+        <strong>DDG</strong> draws a heavy 18–24 male skew — 1.2M on Twitch alone, the cohort that scripts the next Amazon-cart meme. Bathroom humor is a permanent stream-bit; a wrapped Throne photo is auto-content. <strong>Quavo</strong> is Atlanta hip-hop royalty in the back-to-school window — the brand-defining cultural anchor of the FY26 calendar. <strong>Each host is a discrete cultural unlock, paid for once, compounding for 12+ months.</strong>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 07 — DDG SPOTLIGHT ============ -->
+<section id="ddg-spotlight" style="background:#06141b;position:relative;overflow:hidden;border-top:2px solid var(--blue);" data-screen-label="08 DDG Spotlight">
+  <div aria-hidden="true" style="position:absolute;top:0;right:-80px;width:520px;height:100%;background:repeating-linear-gradient(135deg,var(--blue) 0 14px,transparent 14px 28px);opacity:.06;pointer-events:none;"></div>
+  <div aria-hidden="true" style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--blue) 0%,var(--blue) 35%,transparent 35%,transparent 50%,var(--blue) 50%,var(--blue) 85%,transparent 85%);"></div>
+
+  <div class="wrap" style="position:relative;z-index:2;">
+    <div class="sec-hd">
+      <div class="sec-num" style="font-size:48px;">◆</div>
+      <div>
+        <div class="label" style="color:var(--blue);">◆ PRIORITY · NEXT EDITION UP</div>
+        <h2 class="sec-title">DDG. June 13. <span class="blue">The fastest yes DUDE can say.</span></h2>
+      </div>
+      <div class="sec-meta">Window<br>Closing in weeks<br>—<br>Lead time<br>8 weeks pre-event</div>
+    </div>
+
+    <div class="ddg-hero">
+      <div class="ddg-pitch">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:3px;color:var(--blue);text-transform:uppercase;margin-bottom:18px;font-weight:700;">▸ Why move on this one first</div>
+        <div class="display-xl">THE <span class="blue">JUNE</span> EDITION<br>IS THE EASIEST<br>WIN ON THE BOARD.</div>
+        <p>DDG sold his last ATL date out in advance. The previous Unfazed × DDG edition sold out. The audience is streamer-native, sneaker-first, heavy 18–24 male — the household where DUDE wins the cart. <strong>Saying yes to DDG now means DUDE gets a fully co-produced cultural moment <em>before</em> summer DTC season hits its peak.</strong></p>
+        <p style="color:rgba(255,255,255,.7);">The Quavo edition in August is the headline. The DDG edition in June is the proof — and the runway. Lock both, but lock <strong>June first.</strong></p>
+      </div>
+
+      <div class="ticket">
+        <div class="ticket-top">
+          <div class="l">◆ Edition 06 · Confirmed</div>
+          <div class="l">NEXT UP</div>
+        </div>
+        <div class="ticket-body">
+          <div class="k">Host</div>
+          <div class="host-display">DDG</div>
+          <div class="role">Rapper · Streamer · 17M reach</div>
+        </div>
+        <div class="ticket-row">
+          <div>
+            <div class="k">Date</div>
+            <div class="date">JUN 13</div>
+            <div class="sm">SAT · 1–8PM · 2026</div>
+          </div>
+          <div>
+            <div class="k">Venue</div>
+            <div class="venue">THE FOUNDRY</div>
+            <div class="sm">Puritan Mill · Atlanta</div>
+          </div>
+        </div>
+        <div class="ticket-foot">
+          <div class="pl">DUDE decision needed</div>
+          <div class="pt">Pre-promo cycle starts <strong>~Apr 18</strong> — flyers, host content, SMS. Lock DUDE on the master now to ride the full 8-week runway and own the Throne build before doors open.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ddg-three">
+      <div class="ddg-three-cell">
+        <div class="big">17M</div>
+        <div class="lbl">DDG Reach · IG + YT + Twitch</div>
+        <div class="des">1.2M on Twitch alone — the most frequent DUDE-target cohort online today. A bathroom-line bit on stream is canonical for this audience; DUDE Wipes is the punchline already.</div>
+      </div>
+      <div class="ddg-three-cell">
+        <div class="big">SOLD<span style="color:#fff;opacity:.6;">/SOLD</span></div>
+        <div class="lbl">Atlanta Track Record</div>
+        <div class="des">Previous Unfazed × DDG edition sold out. Recent solo ATL concert sold out in advance. June is not a hypothesis — it's a repeat.</div>
+      </div>
+      <div class="ddg-three-cell">
+        <div class="big">JUN</div>
+        <div class="lbl">Peak DTC Window</div>
+        <div class="des">June anchors festival-season + summer-travel SKUs (XL Flushables, travel packs). Unfazed seeds the entire warm-weather DTC cycle for DUDE, into the audience that actually subscribes.</div>
+      </div>
+    </div>
+
+    <div class="ask-banner">
+      <div>
+        <div class="ak">◆ The specific ask</div>
+        <div class="ah">LOCK DDG.<br>RIDE THE RUNWAY.</div>
+      </div>
+      <div>
+        <ul>
+          <li><span class="n">01</span>Sign-off on DUDE lockup on the master June flyer</li>
+          <li><span class="n">02</span>DDG pre-promo content brief (2 IG stories, 1 Twitch mention)</li>
+          <li><span class="n">03</span>Throne build-out + stall stock kicks off (8 weeks lead)</li>
+          <li><span class="n">04</span>XL Flushable + travel-pack allocation confirmed</li>
+          <li><span class="n">05</span>DUDE DTC code + Amazon loop live in our 14K-list drip</li>
+          <li><span class="n">06</span>Optional creator drop-in confirmed (target lock by May 1)</li>
+        </ul>
+        <div class="foot">→ Signed deal by April 18 = full 8-week runway</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 08 — FY26 CALENDAR ============ -->
+<section id="events" class="light" data-screen-label="09 FY26 Calendar">
+  <div class="wrap">
+    <div class="sec-hd">
+      <div class="sec-num">07</div>
+      <div>
+        <div class="label">FY26 Calendar · Confirmed Hosts</div>
+        <h2 class="sec-title">Two editions. <span class="blue">Both locked.</span></h2>
+      </div>
+      <div class="sec-meta">Venue<br>The Foundry at Puritan Mill<br>—<br>Capacity 2,000+</div>
+    </div>
+
+    <p style="font-size:17px;color:#0a0a0a;max-width:820px;margin-bottom:40px;line-height:1.55;">
+      The full FY26 picture: <strong>DDG in June</strong> (detailed above) followed by <strong>Quavo in August</strong>. Two confirmed hosts, two confirmed dates, both built for DUDE Wipes' strongest seasonal DTC windows — summer travel and festival, then back-to-school + back-to-dorm-bathroom stock-up.
+    </p>
+
+    <div class="event-detail">
+
+      <!-- DDG -->
+      <div class="ed-card">
+        <div class="ed-header">
+          <div class="ed-h-l">
+            <div class="ed-edition">Edition 06 · Confirmed</div>
+            <div class="ed-host">DDG</div>
+          </div>
+          <div class="ed-h-r">
+            <div class="ed-date">JUN 13<br>2026</div>
+            <div class="ed-time">SAT · 1–8PM</div>
+          </div>
+        </div>
+        <div class="ed-body">
+          <div class="ed-row"><div class="k">Host reach</div><div class="v"><strong>17M</strong> across IG / YT / Twitch · 1.2M Twitch (highest-frequency cohort)</div></div>
+          <div class="ed-row"><div class="k">ATL track record</div><div class="v"><strong>Proven sell-through in Atlanta.</strong> Previous Unfazed edition with DDG sold out; his recent ATL concert sold out in advance — direct evidence the audience converts on his name in this market.</div></div>
+          <div class="ed-row"><div class="k">Audience</div><div class="v">Streamer-first, gaming-adjacent, heavy 18–24 male skew. Meme-fluent, drop-aware — the exact cart-deciding household DUDE wins on TikTok.</div></div>
+          <div class="ed-row"><div class="k">DUDE angle</div><div class="v"><strong>Festival + travel pack push.</strong> June anchors the warm-weather DTC cycle — perfect window for XL Flushables, travel packs, and the original "Stay Wiped" bit, native to a streamer audience.</div></div>
+          <div class="ed-row"><div class="k">Pre-sale window</div><div class="v">Opens 4 weeks prior · 14K SMS + email warm list</div></div>
+        </div>
+        <div class="ed-pull">
+          <span class="pull-l">Strategic call-out</span>
+          DDG is not a hypothesis — he's a proven Atlanta closer. A previous Unfazed edition with him sold out, and his recent ATL concert sold out in advance. DUDE is buying into a host whose conversion in this exact market is already on the books.
+        </div>
+      </div>
+
+      <!-- QUAVO -->
+      <div class="ed-card dark">
+        <div class="ed-header" style="border-bottom-color:#fff;">
+          <div class="ed-h-l">
+            <div class="ed-edition">Edition 07 · Confirmed</div>
+            <div class="ed-host">QUAVO</div>
+          </div>
+          <div class="ed-h-r">
+            <div class="ed-date">AUG 29<br>2026</div>
+            <div class="ed-time">SAT · 1–8PM</div>
+          </div>
+        </div>
+        <div class="ed-body">
+          <div class="ed-row"><div class="k">Host reach</div><div class="v"><strong>26M</strong> across IG / X / TikTok · global cultural icon</div></div>
+          <div class="ed-row"><div class="k">ATL significance</div><div class="v"><strong>Quavo is Atlanta hip-hop royalty.</strong> Migos defined the modern ATL sound; partnering with him is partnering with the city itself — and through him, with the global hip-hop audience that owns the "Stay Wiped" voice.</div></div>
+          <div class="ed-row"><div class="k">Audience</div><div class="v">Migos-era hip-hop core · 18–34 broad · ATL-rooted · fashion-forward · cart-active.</div></div>
+          <div class="ed-row"><div class="k">DUDE angle</div><div class="v">Back-to-school + back-to-dorm-bathroom window — peak moment for college-cart stock-up, multipack DTC, and the long-tail meme cycle. <strong>Promo can begin immediately</strong> — locking DUDE now unlocks a multi-month grassroots cycle.</div></div>
+          <div class="ed-row"><div class="k">Press tier</div><div class="v">Highest single-host press potential of any FY26 edition.</div></div>
+        </div>
+        <div class="ed-pull">
+          <span class="pull-l">Strategic call-out</span>
+          Locking DUDE as the Quavo-edition partner now opens a months-long early-promo runway — flyer drops, host content, SMS teasers, creator walk-through — that brands locking in later simply cannot buy back.
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ 09 — ACTIVATION ============ -->
+<section id="activation" data-screen-label="10 Activation">
+  <div class="wrap">
+    <div class="sec-hd">
+      <div class="sec-num">08</div>
+      <div>
+        <div class="label">The Activation</div>
+        <h2 class="sec-title">Own the <span class="blue">only</span> room everyone visits.</h2>
+      </div>
+      <div class="sec-meta">Lead time<br>8 weeks pre-event<br>—<br>Tail<br>30 days post-event</div>
+    </div>
+
+    <p style="font-size:18px;color:rgba(255,255,255,.85);max-width:820px;margin-bottom:48px;line-height:1.55;font-weight:300;">A three-part on-site activation, designed to convert a universal human need into a brand moment. DUDE Wipes doesn't sponsor the event — DUDE Wipes <strong style="color:#fff;font-weight:700;">becomes</strong> the most-talked-about part of it.</p>
+
+    <div class="acts">
+      <div class="act">
+        <div class="ix">01</div>
+        <h3>Stock<br>Every<br>Stall.</h3>
+        <p>Co-branded DUDE Wipes XL Flushables placed in every stall across every restroom on the property. Custom dispenser signage. A clean, branded moment at the most personal point of the day.</p>
+        <div class="deliverables">
+          <div class="row">XL FLUSHABLE STOCK</div>
+          <div class="row">CUSTOM STALL SIGNAGE</div>
+          <div class="row">"COMPLIMENTS OF DUDE" CARDS</div>
+        </div>
+      </div>
+      <div class="act">
+        <div class="ix">02</div>
+        <h3>Take the<br>Hallway.</h3>
+        <p>A branded activation footprint immediately outside the restroom corridor — the highest-traffic, lowest-competition real estate at the venue. Sampling wall, mirror moments, attendant in-character.</p>
+        <div class="deliverables">
+          <div class="row">10×20 FT BRANDED FOOTPRINT</div>
+          <div class="row">SAMPLING WALL · TRAVEL PACKS</div>
+          <div class="row">"FRESHEN UP" MIRROR STATION</div>
+        </div>
+      </div>
+      <div class="act">
+        <div class="ix">03</div>
+        <h3>Bring<br>the Throne.</h3>
+        <p>A fully wrapped, photo-ready DUDE Wipes throne — installed center stage of the activation zone. Sit. Pose. Post. The most photographed seat in the building, by design.</p>
+        <div class="deliverables">
+          <div class="row">CUSTOM-WRAPPED TOILET INSTALL</div>
+          <div class="row">RING-LIGHT PHOTO RIG</div>
+          <div class="row">QR-TO-COUPON DROP</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- THRONE HERO -->
+    <div class="throne">
+      <div class="copy">
+        <div class="kicker">Centerpiece · The Hero Moment</div>
+        <h3>The Throne<br>of DUDES.</h3>
+        <p>A real, fully functional, fully wrapped DUDE Wipes throne. Velvet rope. Spotlight. Attendant. Every attendee gets a shot. Every shot gets a watermark. Every watermark gets a hashtag. Multiply by the room.</p>
+        <ul>
+          <li>Fully wrapped exterior — DUDE Wipes blue, plant-sourced green callouts</li>
+          <li>Plush velvet rope queue with branded stanchions</li>
+          <li>Auto-watermarked photo with one-tap social share</li>
+          <li>Coupon drop on share — direct retail conversion path</li>
+        </ul>
+      </div>
+      <div class="visual" aria-label="Concept render of the wrapped DUDE Wipes throne activation">
+        <div class="tag-tl">◆ REC · CONCEPT · 01 / 01</div>
+        <div class="tag-tr">FOUNDRY · ATL · ACTIVATION ZONE</div>
+        <div class="tag-bl">DUDE × UNFAZED · 2026</div>
+        <div class="tag-br">THE THRONE · WRAPPED + LIT</div>
+
+        <svg class="scene" viewBox="0 0 520 600" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <radialGradient id="th-spot" cx="50%" cy="30%" r="55%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.18"/>
+              <stop offset="45%" stop-color="#00B7E5" stop-opacity="0.18"/>
+              <stop offset="100%" stop-color="#00B7E5" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="th-porcelain" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="60%" stop-color="#e9eef1"/>
+              <stop offset="100%" stop-color="#c7ced2"/>
+            </linearGradient>
+            <linearGradient id="th-porcelain-side" x1="0" x2="1" y1="0" y2="0">
+              <stop offset="0%" stop-color="#c8cfd3"/>
+              <stop offset="40%" stop-color="#f4f7f8"/>
+              <stop offset="100%" stop-color="#aab2b6"/>
+            </linearGradient>
+            <linearGradient id="th-wrap" x1="0" x2="1" y1="0" y2="0">
+              <stop offset="0%" stop-color="#0089b3"/>
+              <stop offset="50%" stop-color="#00B7E5"/>
+              <stop offset="100%" stop-color="#0089b3"/>
+            </linearGradient>
+            <linearGradient id="th-floor" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0%" stop-color="#1a1f22"/>
+              <stop offset="100%" stop-color="#000"/>
+            </linearGradient>
+            <radialGradient id="th-stagelite" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#00B7E5" stop-opacity="0.35"/>
+              <stop offset="100%" stop-color="#00B7E5" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="th-rope" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0%" stop-color="#a4112c"/>
+              <stop offset="50%" stop-color="#7a0a1f"/>
+              <stop offset="100%" stop-color="#5c0617"/>
+            </linearGradient>
+            <linearGradient id="th-brass" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0%" stop-color="#d9b35b"/>
+              <stop offset="50%" stop-color="#a07a2a"/>
+              <stop offset="100%" stop-color="#704f12"/>
+            </linearGradient>
+            <radialGradient id="th-ring" cx="50%" cy="50%" r="50%">
+              <stop offset="60%" stop-color="#ffffff" stop-opacity="0"/>
+              <stop offset="85%" stop-color="#ffffff" stop-opacity="0.6"/>
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+
+          <!-- backdrop spotlight glow -->
+          <rect x="0" y="0" width="520" height="600" fill="url(#th-spot)"/>
+
+          <!-- crown / sign overhead -->
+          <g transform="translate(260 40)">
+            <rect x="-130" y="-16" width="260" height="32" rx="4" fill="#000" stroke="#00B7E5" stroke-width="1.5"/>
+            <text x="0" y="5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#00B7E5" letter-spacing="3" font-weight="700">★ THE THRONE OF DUDES ★</text>
+          </g>
+
+          <!-- back wall glow line -->
+          <line x1="40" y1="95" x2="480" y2="95" stroke="#00B7E5" stroke-width="1" opacity="0.35"/>
+          <line x1="40" y1="95" x2="480" y2="95" stroke="#00B7E5" stroke-width="6" opacity="0.12"/>
+
+          <!-- ring light suspended -->
+          <g transform="translate(260 145)">
+            <line x1="0" y1="-55" x2="0" y2="-22" stroke="#2a2a2a" stroke-width="2"/>
+            <ellipse cx="0" cy="0" rx="110" ry="22" fill="none" stroke="#0a0a0a" stroke-width="10"/>
+            <ellipse cx="0" cy="0" rx="108" ry="20" fill="none" stroke="#ffffff" stroke-width="3" opacity="0.95"/>
+            <ellipse cx="0" cy="0" rx="108" ry="20" fill="url(#th-ring)"/>
+          </g>
+
+          <!-- floor / stage pedestal -->
+          <ellipse cx="260" cy="560" rx="230" ry="22" fill="#000" opacity="0.85"/>
+          <ellipse cx="260" cy="540" rx="230" ry="22" fill="url(#th-stagelite)"/>
+          <!-- stage riser -->
+          <path d="M 110 540 L 410 540 L 430 575 L 90 575 Z" fill="url(#th-floor)" stroke="#00B7E5" stroke-width="1" stroke-opacity="0.45"/>
+          <rect x="90" y="572" width="340" height="3" fill="#00B7E5" opacity="0.45"/>
+          <!-- pedestal under toilet -->
+          <ellipse cx="260" cy="540" rx="110" ry="12" fill="#0a0a0a"/>
+          <rect x="152" y="520" width="216" height="22" fill="#1a1a1a" stroke="#00B7E5" stroke-width="1" stroke-opacity="0.5"/>
+          <ellipse cx="260" cy="520" rx="108" ry="10" fill="#2a2a2a"/>
+          <ellipse cx="260" cy="520" rx="108" ry="10" fill="none" stroke="#00B7E5" stroke-width="1" opacity="0.4"/>
+
+          <!-- TOILET ============================================================ -->
+          <!-- shadow under bowl -->
+          <ellipse cx="260" cy="518" rx="82" ry="6" fill="#000" opacity="0.6"/>
+
+          <!-- base / foot -->
+          <path d="M 215 515 L 305 515 L 298 488 L 222 488 Z" fill="url(#th-porcelain-side)" stroke="#8a9095" stroke-width="1"/>
+
+          <!-- bowl body (front rounded trapezoid) -->
+          <path d="M 195 385
+                   Q 195 470 222 488
+                   L 298 488
+                   Q 325 470 325 385
+                   Z" fill="url(#th-porcelain-side)" stroke="#8a9095" stroke-width="1.2"/>
+          <!-- subtle bowl shading -->
+          <path d="M 200 395
+                   Q 200 460 224 482
+                   L 296 482
+                   Q 320 460 320 395 Z" fill="none" stroke="#ffffff" stroke-width="1" opacity="0.35"/>
+
+          <!-- bowl rim (top outer ellipse) -->
+          <ellipse cx="260" cy="385" rx="75" ry="18" fill="url(#th-porcelain)" stroke="#8a9095" stroke-width="1.2"/>
+
+          <!-- seat -->
+          <ellipse cx="260" cy="383" rx="75" ry="18" fill="none" stroke="#3a3a3a" stroke-width="1"/>
+          <ellipse cx="260" cy="380" rx="75" ry="18" fill="#1a1a1a"/>
+          <ellipse cx="260" cy="380" rx="75" ry="18" fill="none" stroke="#0a0a0a" stroke-width="1"/>
+          <!-- seat opening -->
+          <ellipse cx="260" cy="380" rx="58" ry="12" fill="#050505"/>
+          <ellipse cx="260" cy="379" rx="58" ry="12" fill="none" stroke="#0a0a0a" stroke-width="0.5"/>
+
+          <!-- tank back (wrapped DUDE blue) -->
+          <rect x="195" y="205" width="130" height="170" rx="6" fill="url(#th-wrap)" stroke="#005f7d" stroke-width="1.5"/>
+          <!-- tank top lid -->
+          <rect x="190" y="198" width="140" height="12" rx="3" fill="#0089b3" stroke="#005f7d" stroke-width="1"/>
+          <ellipse cx="260" cy="203" rx="68" ry="4" fill="#005f7d" opacity="0.5"/>
+
+          <!-- wrap design: large DUDE wordmark -->
+          <text x="260" y="275" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="54" fill="#ffffff" font-weight="900" letter-spacing="2">DUDE</text>
+          <text x="260" y="303" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="26" fill="#ffffff" font-weight="900" letter-spacing="3">WIPES</text>
+
+          <!-- green plant-sourced bar -->
+          <rect x="195" y="320" width="130" height="5" fill="#3FAE48"/>
+          <text x="260" y="345" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="#ffffff" letter-spacing="2" opacity="0.85">◆ PLANT-SOURCED · FLUSHABLE · XL</text>
+          <text x="260" y="360" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7" fill="#ffffff" letter-spacing="3" opacity="0.7">UNFAZED × 2026 · ATL</text>
+
+          <!-- highlight on tank -->
+          <rect x="198" y="208" width="6" height="164" fill="#ffffff" opacity="0.15"/>
+          <rect x="316" y="208" width="6" height="164" fill="#000" opacity="0.2"/>
+
+          <!-- DUDE Wipes pack sitting on tank lid -->
+          <g transform="translate(220 168)">
+            <rect x="0" y="0" width="80" height="30" rx="3" fill="#ffffff" stroke="#005f7d" stroke-width="1"/>
+            <rect x="0" y="0" width="80" height="11" fill="#00B7E5"/>
+            <text x="40" y="8" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5" fill="#ffffff" letter-spacing="1" font-weight="700">FLUSHABLE · XL</text>
+            <text x="40" y="22" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="12" fill="#0089b3" font-weight="900" letter-spacing="1">DUDE WIPES</text>
+          </g>
+
+          <!-- VELVET ROPE LEFT STANCHION -->
+          <g transform="translate(110 460)">
+            <ellipse cx="0" cy="80" rx="18" ry="4" fill="#000" opacity="0.6"/>
+            <rect x="-12" y="70" width="24" height="6" fill="url(#th-brass)"/>
+            <rect x="-2" y="-10" width="4" height="82" fill="url(#th-brass)"/>
+            <circle cx="0" cy="-12" r="7" fill="url(#th-brass)" stroke="#5a3f0d" stroke-width="0.5"/>
+            <circle cx="0" cy="-12" r="3" fill="#f4d27a" opacity="0.7"/>
+          </g>
+          <!-- VELVET ROPE RIGHT STANCHION -->
+          <g transform="translate(410 460)">
+            <ellipse cx="0" cy="80" rx="18" ry="4" fill="#000" opacity="0.6"/>
+            <rect x="-12" y="70" width="24" height="6" fill="url(#th-brass)"/>
+            <rect x="-2" y="-10" width="4" height="82" fill="url(#th-brass)"/>
+            <circle cx="0" cy="-12" r="7" fill="url(#th-brass)" stroke="#5a3f0d" stroke-width="0.5"/>
+            <circle cx="0" cy="-12" r="3" fill="#f4d27a" opacity="0.7"/>
+          </g>
+          <!-- velvet rope swag -->
+          <path d="M 110 450 Q 260 540 410 450" stroke="url(#th-rope)" stroke-width="7" fill="none" stroke-linecap="round"/>
+          <path d="M 110 450 Q 260 540 410 450" stroke="#c41d3c" stroke-width="1" fill="none" stroke-linecap="round" opacity="0.6"/>
+
+          <!-- attendant signage right -->
+          <g transform="translate(440 360)" opacity="0.85">
+            <rect x="-22" y="0" width="44" height="54" fill="#000" stroke="#00B7E5" stroke-width="1"/>
+            <text x="0" y="14" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5" fill="#00B7E5" letter-spacing="1.5" font-weight="700">QR · DROP</text>
+            <rect x="-14" y="18" width="28" height="28" fill="#fff"/>
+            <!-- fake QR code blocks -->
+            <g fill="#000">
+              <rect x="-12" y="20" width="6" height="6"/>
+              <rect x="-4" y="20" width="3" height="3"/>
+              <rect x="2" y="20" width="6" height="3"/>
+              <rect x="8" y="20" width="4" height="6"/>
+              <rect x="-12" y="28" width="3" height="6"/>
+              <rect x="-4" y="28" width="6" height="3"/>
+              <rect x="4" y="28" width="3" height="6"/>
+              <rect x="-12" y="38" width="6" height="6"/>
+              <rect x="-4" y="38" width="3" height="3"/>
+              <rect x="2" y="38" width="3" height="6"/>
+              <rect x="8" y="38" width="4" height="4"/>
+            </g>
+          </g>
+
+          <!-- subtle floor reflection -->
+          <ellipse cx="260" cy="548" rx="100" ry="5" fill="#00B7E5" opacity="0.18"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10 — HASHTAG ============ -->
+<section id="hashtag" data-screen-label="11 Hashtag">
+  <div class="wrap">
+    <div class="sec-hd">
+      <div class="sec-num">09</div>
+      <div>
+        <div class="label">Digital Content & Hashtag Campaign</div>
+        <h2 class="sec-title">The activation runs <span class="blue">12×</span> longer online than it does in the room.</h2>
+      </div>
+      <div class="sec-meta">Sources<br>IG Insights · DDG Edition<br>+ DUDE brand briefs</div>
+    </div>
+
+    <p style="font-size:18px;color:rgba(255,255,255,.85);max-width:820px;margin-bottom:48px;line-height:1.55;font-weight:300;">Doors are open for 7 hours. The digital tail runs for <strong>3+ weeks</strong> — and every dollar of that runway is content tagged, captured, and pointed at DUDE Wipes.</p>
+
+    <div class="hashtag-banner">
+      <div class="pre">◆ The Campaign Hashtag · Event Day</div>
+      <div class="main">#STAY<span class="r">WIPED</span></div>
+      <div class="sub">A platform-native call-and-response that lives in the place every Unfazed attendee already is: their phone, mid-restroom, in line at the Throne. Doubles as DUDE's existing "Stay Wiped" voice — extends, doesn't dilute.</div>
+    </div>
+
+    <div class="mechanics">
+      <div class="mech">
+        <div class="n">// MECHANIC 01</div>
+        <h4>Tag to Unlock</h4>
+        <p>Attendees post a Throne shot with <strong>#StayWiped</strong> and tag @DUDEWipes. Auto-DM triggers a one-time DTC coupon code. Tracked, measurable, and disgustingly trackable.</p>
+      </div>
+      <div class="mech">
+        <div class="n">// MECHANIC 02</div>
+        <h4>Throne Leaderboard</h4>
+        <p>Real-time leaderboard of top <strong>#StayWiped</strong> posts on a screen above the activation zone. Winner of the weekend gets a year's supply, on-stage moment, and creator hand-off.</p>
+      </div>
+      <div class="mech">
+        <div class="n">// MECHANIC 03</div>
+        <h4>Creator Seeding</h4>
+        <p>Five Unfazed-native creators pre-seeded with travel packs and a Throne reservation slot. Post-event recap content guaranteed; cost: a pack of wipes.</p>
+      </div>
+    </div>
+
+    <div style="margin-top:48px;display:flex;flex-wrap:wrap;gap:10px;">
+      <span style="font-family:'JetBrains Mono',monospace;font-size:12px;padding:8px 14px;background:var(--blue);color:#000;letter-spacing:1px;font-weight:700;">#StayWiped</span>
+      <span style="font-family:'JetBrains Mono',monospace;font-size:12px;padding:8px 14px;background:transparent;color:#fff;letter-spacing:1px;font-weight:600;border:1px solid var(--line);">#ThroneOfDudes</span>
+      <span style="font-family:'JetBrains Mono',monospace;font-size:12px;padding:8px 14px;background:transparent;color:#fff;letter-spacing:1px;font-weight:600;border:1px solid var(--line);">#UnfazedAndWiped</span>
+      <span style="font-family:'JetBrains Mono',monospace;font-size:12px;padding:8px 14px;background:transparent;color:#fff;letter-spacing:1px;font-weight:600;border:1px solid var(--line);">#WipeUnfazed</span>
+      <span style="font-family:'JetBrains Mono',monospace;font-size:12px;padding:8px 14px;background:transparent;color:#fff;letter-spacing:1px;font-weight:600;border:1px solid var(--line);">#TheDUDEThrone</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 11 — RECEIPTS / CASE STUDIES ============ -->
+<section id="success" class="light" data-screen-label="12 Receipts">
+  <div class="wrap">
+    <div class="sec-hd">
+      <div class="sec-num">10</div>
+      <div>
+        <div class="label">Partnership Success</div>
+        <h2 class="sec-title">Receipts. Not projections.</h2>
+      </div>
+      <div class="sec-meta">Track record<br>2025 editions</div>
+    </div>
+
+    <p style="max-width:820px;font-size:16px;color:#0a0a0a;line-height:1.65;margin-bottom:48px;">
+      Every claim in this dossier is grounded in a partnership we've already shipped. Two case studies — <strong>Yacht Water</strong> and <strong>Superline Wholesale</strong> — illustrate the through-line: when a brand activates inside Unfazed, the floor itself becomes the campaign. Product moves on-site, content compounds off-site, and attendees become unpaid distribution.
+    </p>
+
+    <!-- Yacht Water -->
+    <div class="case-card">
+      <div class="case-head">
+        <div class="case-id">
+          <div class="num">CASE STUDY 01</div>
+          <div class="name">YACHT<br>WATER</div>
+          <div class="meta">Beverage · 1 edition</div>
+        </div>
+        <div class="case-thesis">
+          <div class="l">THE THESIS</div>
+          <p>A challenger beverage brand tested Unfazed as a live-commerce + content vehicle. The objective: drive on-site sell-through, generate creator-led content at scale, and convert a one-night activation into weeks of organic reach.</p>
+        </div>
+      </div>
+
+      <div class="case-stats">
+        <div class="case-stat">
+          <div class="n">35<span class="u">/35</span></div>
+          <div class="k">Cases sold through</div>
+          <div class="d">Sold out of every case allocated to the activation in a single night. Live-commerce velocity normally reserved for established CPG — delivered for a challenger brand at first activation.</div>
+        </div>
+        <div class="case-stat">
+          <div class="n">3.2<span class="u">×</span></div>
+          <div class="k">Monthly engagement lift</div>
+          <div class="d">Unfazed-produced content for Yacht Water more than tripled the brand's typical monthly Instagram engagement — from a single edition's worth of capture and edit.</div>
+        </div>
+        <div class="case-stat">
+          <div class="n">100s</div>
+          <div class="k">Organic UGC posts</div>
+          <div class="d">Hundreds of attendee posts featured Yacht Water in-frame. Activation became a backdrop for personal content — fans want to feel involved, and the booth gave them the prop to do it.</div>
+        </div>
+      </div>
+
+      <div class="case-insight">
+        <div class="l">◆ THE INSIGHT</div>
+        <p><strong>Attendees don't just consume sponsor activations — they use them to make their own content.</strong> The booth becomes a co-author. For DUDE Wipes, that means the Throne isn't an interruption to the night — it's the story the attendee tells the next morning.</p>
+      </div>
+    </div>
+
+    <!-- Superline -->
+    <div class="case-card">
+      <div class="case-head">
+        <div class="case-id" style="background:#000;color:#fff;">
+          <div class="num">CASE STUDY 02</div>
+          <div class="name">SUPERLINE<br>WHOLESALE</div>
+          <div class="meta">Apparel · 2 editions</div>
+        </div>
+        <div class="case-thesis">
+          <div class="l">THE THESIS</div>
+          <p>A wholesale apparel brand wanted to break out of its in-person video baseline and reach consumers outside its existing trade footprint. We placed Superline inside two editions — including DDG's flagship night — and let the host-talent flywheel do the rest.</p>
+        </div>
+      </div>
+
+      <div class="case-stats four">
+        <div class="case-stat">
+          <div class="n">4.3<span class="u">M</span></div>
+          <div class="k">Organic views, single asset</div>
+          <div class="d">Unfazed produced Superline's <strong>highest-viewed video of 2025</strong> at DDG's edition — 4.3M organic views, no paid amplification. A year-best, captured in one night.</div>
+        </div>
+        <div class="case-stat">
+          <div class="n">+150<span class="u">%</span></div>
+          <div class="k">Lift vs. in-person baseline</div>
+          <div class="d">Across both editions, Superline content outperformed the brand's standard in-person video benchmark by 150%+. Replicable, not a one-off.</div>
+        </div>
+        <div class="case-stat">
+          <div class="n">3<span class="u"> NEW</span></div>
+          <div class="k">Top-tier brand clients sourced</div>
+          <div class="d">The activation pipeline produced <strong>3 inbound brand clients</strong> who today rank among Superline's largest accounts. The booth didn't just generate views — it generated B2B revenue.</div>
+        </div>
+        <div class="case-stat">
+          <div class="n">2<span class="u">/2</span></div>
+          <div class="k">Editions, both over-indexed</div>
+          <div class="d">Two activations, both above benchmark — evidence the format compounds when a brand commits to a calendar. The Tier 03 × 2-edition recommendation is built on this data.</div>
+        </div>
+      </div>
+
+      <div class="case-insight">
+        <div class="l">◆ THE INSIGHT</div>
+        <p><strong>Host equity transfers — and so does business.</strong> The DDG edition didn't just generate consumer impressions; it sourced <strong>three top-tier brand clients</strong> for Superline. When a brand integrates into a host-led night, it inherits a sliver of that host's distribution at a fraction of a direct-talent deal.</p>
+      </div>
+    </div>
+
+    <!-- The thru-line -->
+    <div style="margin-top:48px;padding:36px 40px;background:var(--blue);color:#000;display:grid;grid-template-columns:auto 1fr;gap:32px;align-items:center;">
+      <div style="font-family:'Anton',Impact,sans-serif;font-size:120px;line-height:.85;letter-spacing:-2px;text-transform:uppercase;">→</div>
+      <div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;color:rgba(0,0,0,.75);font-weight:700;">What this means for DUDE Wipes</div>
+        <div style="font-family:'Anton',Impact,sans-serif;font-size:36px;letter-spacing:.005em;line-height:1;margin-bottom:14px;text-transform:uppercase;">A beverage brand sold out. An apparel brand set its year-high.</div>
+        <p style="font-size:14px;line-height:1.6;color:#0a0a0a;">Yacht Water and Superline didn't have DUDE's brand equity, viral fluency, or category lock. They still produced category-best results. Unfazed's playbook for DUDE Wipes isn't a hypothesis — it's a repeatable system applied to a brand that already wins. <strong>The ceiling for a DUDE activation is materially higher than what's documented above.</strong></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 12 — INVESTMENT TIERS ============ -->
+<section id="tiers" data-screen-label="13 Tiers">
+  <div class="wrap">
+    <div class="sec-hd">
+      <div class="sec-num">11</div>
+      <div>
+        <div class="label">Investment Tiers</div>
+        <h2 class="sec-title">Three ways to show up.</h2>
+      </div>
+      <div class="sec-meta">Pricing<br>Per-edition<br>—<br>Two editions confirmed</div>
+    </div>
+
+    <p style="font-size:17px;color:#fff;max-width:780px;margin-bottom:14px;line-height:1.55;font-weight:300;">
+      Tiers below reflect single-edition pricing. <strong>Recommended path for DUDE Wipes: Tier 03 — Throne Partner — across both confirmed FY26 editions ($30,000 total).</strong> Unlocks the full activation: stocked stalls, hallway footprint, the wrapped Throne, and the #StayWiped content engine.
+    </p>
+    <div style="max-width:780px;margin-bottom:40px;padding:16px 20px;background:var(--card);border-left:3px solid var(--blue);">
+      <div class="label" style="margin-bottom:6px;font-size:10px;color:var(--blue);">◆ Everything below is a starting point</div>
+      <p style="font-size:14px;line-height:1.55;color:rgba(255,255,255,.85);font-weight:300;margin:0;">
+        <strong style="color:#fff;">Packages, pricing and activation ideas are all negotiable.</strong> Tell us what DUDE wants to walk away with — specific SKUs to push, custom content formats, alternate footprints, creator asks — and we'll rebuild the deliverables to match. The tiers below are a menu, not a fence.
+      </p>
+    </div>
+
+    <div class="tiers">
+      <div class="tier">
+        <div class="tier-name">Tier 01<br>Brand Visibility</div>
+        <div class="tier-tag">Show up, get credit, capture content.</div>
+        <div class="tier-price"><span class="pre">$</span>5K</div>
+        <div class="tier-per">Per edition</div>
+        <div class="tier-include-l">Includes</div>
+        <ul>
+          <li>Presenting Sponsor designation</li>
+          <li>DUDE lockup on flyers + recap film</li>
+          <li>Host story reshare with DUDE lockup</li>
+          <li>On-site signage placement</li>
+          <li>Wipes stocked in every stall</li>
+          <li>10 DUDE staff tickets</li>
+          <li>Featured on Unfazed website partners list</li>
+        </ul>
+        <div class="tier-foot">For: pilot edition / brand test</div>
+      </div>
+
+      <div class="tier recommended">
+        <div class="tier-rec">★ DUDE Recommended</div>
+        <div class="tier-name">Tier 03<br>Throne Partner</div>
+        <div class="tier-tag">Both editions. Full activation. Hosted content.</div>
+        <div class="tier-price"><span class="pre">$</span>15K</div>
+        <div class="tier-per">Per edition</div>
+        <div class="tier-include-l">Tier 1 + 2 + Plus</div>
+        <ul>
+          <li>Full Throne build · ring-lit · attendant</li>
+          <li>Hallway 10×20 ft sampling footprint</li>
+          <li>Stalls stocked + custom dispenser signage</li>
+          <li>45–60 sec hero recap cut for DUDE channels</li>
+          <li>3 collaborative IG Reels with @unfazedexhibit</li>
+          <li>1 SMS campaign / week · 8-week cycle</li>
+          <li>30 DUDE staff tickets per edition</li>
+          <li>Creator drop-in slot (DUDE-supplied)</li>
+        </ul>
+        <div class="tier-foot">★ The recommended path for FY26</div>
+      </div>
+
+      <div class="tier">
+        <div class="tier-name">Tier 02<br>Brand Activation</div>
+        <div class="tier-tag">Engage in-room. Build branded content.</div>
+        <div class="tier-price"><span class="pre">$</span>10K</div>
+        <div class="tier-per">Per edition</div>
+        <div class="tier-include-l">Tier 1 Plus</div>
+        <ul>
+          <li>Custom highlight film w/ @unfazedexhibit</li>
+          <li>DUDE product placement in post-event carousel</li>
+          <li>Dedicated hallway footprint</li>
+          <li>Sampling wall · travel-pack distribution</li>
+          <li>20 DUDE staff tickets</li>
+          <li>Pre/post content amplification</li>
+        </ul>
+        <div class="tier-foot">For: branded content focus</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="cta-sec" id="cta" data-screen-label="14 CTA">
+  <div class="wrap">
+    <div class="cta-grid">
+      <div>
+        <div class="label" style="color:rgba(255,255,255,.5);margin-bottom:24px;">Next Step · 48-Hour Response</div>
+        <h2>STOCK<br>THE STALLS. <span class="r">HOLD<br>THE THRONE.</span></h2>
+        <p>Two editions. Both confirmed. The window to ride the full 8-week promo runway for the DDG June edition is closing as production lead-times tighten — lock now and we start building tomorrow.</p>
+        <div class="cta-actions">
+          <a href="/cdn-cgi/l/email-protection#46362734322823343506332820273c2322233e2e2f242f326825292b" class="cta-act">
+            <span class="k">Email</span>
+            <span class="v"><span class="__cf_email__" data-cfemail="bcccddcec8d2d9cecffcc9d2daddc6d9d8d9c4d4d5ded5c892dfd3d1">[email&#160;protected]</span></span>
+            <span class="arr">→</span>
+          </a>
+          <a href="/cdn-cgi/l/email-protection#f39f929192819c9db3869d9592899697968b9b9a919a87dd909c9e" class="cta-act">
+            <span class="k">Direct</span>
+            <span class="v"><span class="__cf_email__" data-cfemail="076b66656675686947726961667d6263627f6f6e656e732964686a">[email&#160;protected]</span></span>
+            <span class="arr">→</span>
+          </a>
+          <a href="https://instagram.com/unfazedexhibit" class="cta-act">
+            <span class="k">IG</span>
+            <span class="v">@unfazedexhibit</span>
+            <span class="arr">→</span>
+          </a>
+          <a href="#tiers" class="cta-act">
+            <span class="k">Reference</span>
+            <span class="v">Investment Tiers (§11)</span>
+            <span class="arr">↑</span>
+          </a>
+        </div>
+      </div>
+      <div class="cta-side">
+        <div class="cs-h">FY26 At A Glance</div>
+        <div class="cs-row"><div class="k">Edition 06</div><div class="v">DDG · JUN 13 '26 · CONFIRMED</div></div>
+        <div class="cs-row"><div class="k">Edition 07</div><div class="v">Quavo · AUG 29 '26 · CONFIRMED</div></div>
+        <div class="cs-row"><div class="k">Venue</div><div class="v">The Foundry · Puritan Mill · Atlanta</div></div>
+        <div class="cs-row"><div class="k">Capacity</div><div class="v">2,000+ per edition</div></div>
+        <div class="cs-row"><div class="k">Recommended</div><div class="v">Tier 03 × 2 editions · $30K total</div></div>
+        <div class="cs-row"><div class="k">Lead time</div><div class="v">8 weeks pre-event</div></div>
+        <div class="cs-row"><div class="k">Category lock</div><div class="v">Zero competitive wipes in the room</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="foot-l"><span>UNFAZED</span> <span class="x">×</span> <span>DUDE WIPES</span></div>
+  <div class="foot-c">DOC-26.09 / Partnership Dossier</div>
+  <div class="foot-c">© 2026 Unfazed Exhibit LLC · Atlanta, GA</div>
+  <div class="foot-c">Stay <span style="color:var(--blue);">Wiped</span>.</div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script></body>
+</html>
